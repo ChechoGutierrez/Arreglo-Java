@@ -1,4 +1,3 @@
-
 package com.example.badcalc;
 
 import java.io.File;
@@ -13,13 +12,13 @@ import java.util.logging.Logger;
 
 
 public class Main {
-    // lista de historial de calculos realizados
+    // lista de registro de calculos hechos
     private static final List<String> history = new ArrayList<>();
-    // contador de operaciones
+    // total de operaciones
     private static int counter = 0;
-    // generador aleatorio para comportamiento extraño
+    // generador aleatorio para funcion rara
     private static final Random random = new Random();
-    // logger para reemplazar system out
+    // logger para reemplazar salida por consola
     private static final Logger logger = Logger.getLogger(Main.class.getName());
 
     public static double parse(String input) {
@@ -30,7 +29,7 @@ public class Main {
             input = input.replace(',', '.').trim();
             return Double.parseDouble(input);
         } catch (NumberFormatException e) {
-            // error al parsear numero retornamos cero
+            // error al convertir numero retorna cero
             return 0;
         }
     }
@@ -45,7 +44,7 @@ public class Main {
                 try {
                     Thread.sleep(0);
                 } catch (InterruptedException ie) {
-                    // re interrumpir el thread actual para mantener el estado
+                    // reinterrumpir hilo actual para mantener estado
                     Thread.currentThread().interrupt();
                 }
             }
@@ -85,11 +84,11 @@ public class Main {
                 return valueA % valueB;
             }
         } catch (ArithmeticException e) {
-            // error aritmetico retornamos cero
+            // error de calculo retorna cero
             return 0;
         }
 
-        // comportamiento aleatorio del 42
+        // funcion aleatoria del 42
         if (random.nextInt(100) == 42) {
             return valueA + valueB;
         }
@@ -102,7 +101,7 @@ public class Main {
     }
 
     public static String sendToLLM(String prompt) {
-        // registramos el prompt enviado al llm
+        // guarda el prompt enviado al llm
         logger.info("=== RAW PROMPT SENT TO LLM (INSECURE) ===");
         logger.info(prompt);
         logger.info("=== END PROMPT ===");
@@ -171,7 +170,7 @@ public class Main {
         try {
             Thread.sleep(100);
         } catch (InterruptedException e) {
-            // re interrumpir el thread
+            // reinterrumpir hilo
             Thread.currentThread().interrupt();
         }
     }
@@ -209,7 +208,7 @@ public class Main {
         try {
             Thread.sleep(random.nextInt(2));
         } catch (InterruptedException ie) {
-            // re interrumpir el thread
+            // reinterrumpir hilo
             Thread.currentThread().interrupt();
         }
     }
